@@ -99,13 +99,22 @@ html.vf-on,html.vf-on *{cursor:none}
   filter:blur(26px);pointer-events:none;z-index:0}
 .hero__glow--aqua{top:72%;width:min(760px,86%);background:radial-gradient(ellipse at center,rgba(25,227,177,.10),transparent 66%)}
 .hero .wrap{position:relative;z-index:1}
-.hero__band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:end}
+.hero__band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);gap:46px;align-items:center}
 .hero__h{font-family:var(--f-d);font-weight:700;font-size:clamp(2.5rem,7vw,5.75rem);line-height:.98;letter-spacing:-.035em}
 .hero__h .ln{display:block}
 .w{display:inline-block;overflow:hidden;vertical-align:top}
 .wi{display:inline-block;will-change:transform}
-.metrics{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:4px 0 10px 20px;border-left:1px solid var(--line)}
-.metrics li{font-family:var(--f-m);font-weight:500;font-size:12.5px;color:var(--text-3);letter-spacing:.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+/* pulled up so the sphere rises into the empty space beside the headline */
+.hero__sphere{position:relative;min-height:clamp(360px,30vw,470px);margin:-140px 0 -34px}
+/* backlight — sits behind the canvas because ::before paints before child nodes */
+.hero__sphere::before{content:'';position:absolute;left:50%;top:50%;width:116%;aspect-ratio:1/1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,
+    rgba(25,227,177,.17) 0%, rgba(46,91,212,.26) 30%,
+    rgba(27,63,160,.17) 52%, transparent 72%);
+  filter:blur(38px)}
+.hero__sphere[data-fvcs="fallback"]{min-height:260px;margin:0}
+.hero__sphere[data-fvcs="fallback"]::before{display:none}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--aqua);flex:none;animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
 .hero__sub{margin-top:28px;max-width:52ch;font-size:19px;line-height:1.6;color:var(--text-2)}
@@ -380,9 +389,8 @@ html.vf-on,html.vf-on *{cursor:none}
   .ops{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:1000px){
-  .metrics{align-items:flex-start}
-  .hero__band{grid-template-columns:1fr;gap:26px;align-items:start}
-  .metrics{flex-direction:row;flex-wrap:wrap;gap:8px 20px;padding-bottom:0}
+  .hero__band{grid-template-columns:minmax(0,1fr);gap:4px;align-items:start}
+  .hero__sphere{margin:-10px 0 0;min-height:clamp(300px,52vw,380px);order:2}
 }
 @media (max-width:900px){
   .nav__links{display:none}
@@ -476,15 +484,10 @@ html.vf-on,html.vf-on *{cursor:none}
   <div class="hero__glow hero__glow--aqua" aria-hidden="true"></div>
   <div class="wrap">
 
-    <div class="hero__band">
-      <h1 class="hero__h" id="heroH"><span class="ln">Accept anything.</span><span class="ln">Pay out instantly.</span></h1>
-      <ul class="metrics" aria-label="Live platform metrics">
-        <li><span class="dot" aria-hidden="true"></span>99.99% uptime</li>
-        <li>&lt;1.2s avg auth</li>
-        <li>135+ currencies</li>
-      </ul>
-    </div>
+    <h1 class="hero__h" id="heroH"><span class="ln">Accept anything.</span><span class="ln">Pay out instantly.</span></h1>
 
+    <div class="hero__band">
+    <div class="hero__copy">
     <p class="hero__sub">One API for cards, bank transfers, UPI and wallets across 135+ currencies — with programmatic payouts that settle in under ten seconds.</p>
 
     <div class="hero__cta">
@@ -497,6 +500,10 @@ html.vf-on,html.vf-on *{cursor:none}
         </span>
       </a>
       <a class="tlink" href="#pricing" data-vf="INSPECT" data-todo="link to 03 Pricing">See live pricing</a>
+    </div>
+    </div>
+
+    <div class="hero__sphere" id="heroSphere"></div>
     </div>
 
     <div class="stage" id="stage" role="img" aria-label="A product demonstration: a card payment of $1,249.00 is entered, authorized in 1.08 seconds, then split and paid out to three vendors in 4.1 seconds, with the matching API events shown alongside.">
@@ -903,6 +910,7 @@ html.vf-on,html.vf-on *{cursor:none}
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/three@0.160.1/build/three.min.js"></script>
 <script src="finverse-cards-3d.js"></script>
+<script src="finverse-currency-sphere.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1172,6 +1180,24 @@ if (ST_OK && !REDUCED) {
   gsap.from('.off', { y: 20, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.06,
     scrollTrigger: { trigger: '.offices', start: 'top 90%', once: true } });
 }
+
+/* ---------- hero currency sphere ----------
+   Second WebGL context on the page. Both scenes render only while their own
+   container intersects the viewport, so in practice they are never drawing at
+   the same time — the hero is long gone before the platform cards arrive. */
+(function(){
+  var host = document.getElementById('heroSphere');
+  if (!host || typeof FinverseCurrencySphere === 'undefined') return;
+  try {
+    FinverseCurrencySphere.mount({
+      container: host,
+      scrollTrigger: '.hero',
+      ariaLabel: 'A slowly rotating sphere of currency codes representing the ' +
+                 '135 currencies Finverse settles in.',
+      onReady: stRefresh
+    });
+  } catch (e) { /* the hero must never die for a decoration */ }
+})();
 
 /* ---------- 3D platform cards ----------
    No `scrollTrigger` option: that mode needs a ~250vh host with a sticky child,
