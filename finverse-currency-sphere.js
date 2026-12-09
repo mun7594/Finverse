@@ -197,9 +197,11 @@
     var occMat = track(new THREE.MeshBasicMaterial({ color: new THREE.Color('#080C13') }));
     inner.add(new THREE.Mesh(occGeo, occMat));
 
-    var atmGeo = track(new THREE.SphereGeometry(GR * 1.1, 48, 32));
+    /* 1.055 not 1.1 — the wider the shell, the thicker the rim reads, and past
+       about 1.08 it stops being atmosphere and becomes a plastic ring */
+    var atmGeo = track(new THREE.SphereGeometry(GR * 1.055, 48, 32));
     var atmMat = track(new THREE.MeshBasicMaterial({
-      color: new THREE.Color('#2E5BD4'), transparent: true, opacity: 0.5,
+      color: new THREE.Color('#2C56C4'), transparent: true, opacity: 0.34,
       side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false
     }));
     inner.add(new THREE.Mesh(atmGeo, atmMat));

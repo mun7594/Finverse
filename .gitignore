@@ -1,0 +1,10 @@
+# Word/Office lock files
+~$*
+
+# Vercel CLI local state
+.vercel
+
+# OS cruft
+Thumbs.db
+.DS_Store
+desktop.ini
