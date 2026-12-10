@@ -12,7 +12,9 @@ if (!REDUCED && typeof Lenis !== 'undefined') {
   var raf = function(t){ lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
   if (ST_OK) lenis.on('scroll', ScrollTrigger.update);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  /* :not(.cta) — the demo buttons open the booking modal instead of scrolling.
+     Their href="#demo" stays as the no-JS fallback. */
+  document.querySelectorAll('a[href^="#"]:not(.cta)').forEach(function(a){
     a.addEventListener('click', function(e){
       var t = document.querySelector(a.getAttribute('href'));
       if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -(74 + 24) }); }
@@ -330,6 +332,140 @@ if (GSAP_OK && FINE && !REDUCED) {
     });
   });
 }
+
+/* ---------- book-a-demo modal ----------
+   Injected once from here so all four pages share one definition. Vanilla on
+   purpose: the booking form is the site's only conversion path and must survive
+   a dead CDN. NOTE: submit is not wired to a backend — it shows the confirmation
+   state locally. Point the form at a real endpoint before this goes live. */
+(function(){
+  var ctas = document.querySelectorAll('a.cta');
+  if (!ctas.length || document.getElementById('demoModal')) return;
+
+  var host = document.createElement('div');
+  host.innerHTML =
+  '<div class="mdl" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="mdlTitle" hidden>' +
+    '<div class="mdl__bd" data-close></div>' +
+    '<div class="mdl__box">' +
+      '<button class="mdl__x" type="button" data-close aria-label="Close">&#10005;</button>' +
+      '<div class="mdl__form">' +
+        '<p class="eyebrow">Book a demo</p>' +
+        '<h2 class="mdl__t" id="mdlTitle">Pick a time that suits you.</h2>' +
+        '<p class="mdl__s">Thirty minutes, in the sandbox, with your own payment rails connected. Tell us where to reach you.</p>' +
+        '<form class="frm" id="demoForm" novalidate>' +
+          '<div class="fg"><label for="dfName">Full name</label>' +
+            '<input id="dfName" name="name" type="text" placeholder="Priya Raman" autocomplete="name" required></div>' +
+          '<div class="fg"><label for="dfOrg">Organization name</label>' +
+            '<input id="dfOrg" name="organization" type="text" placeholder="Atlas Goods Ltd." autocomplete="organization" required></div>' +
+          '<div class="fg"><label for="dfEmail">Work email address</label>' +
+            '<input id="dfEmail" name="email" type="email" placeholder="priya@atlasgoods.com" autocomplete="email" required></div>' +
+          '<div class="fg"><label for="dfPhone">Phone number</label>' +
+            '<input id="dfPhone" name="phone" type="tel" placeholder="+1 415 890 4320" autocomplete="tel" required></div>' +
+          '<div class="frm__row">' +
+            '<div class="fg"><label for="dfDate">Preferred date</label>' +
+              '<input id="dfDate" name="date" type="date" required></div>' +
+            '<div class="fg"><label for="dfTime">Preferred time</label>' +
+              '<input id="dfTime" name="time" type="time" required></div>' +
+          '</div>' +
+          '<div class="mdl__sub">' +
+            '<button class="cta" type="submit">' +
+              '<span>Request this slot</span>' +
+              '<span class="lock" aria-hidden="true">' +
+                '<svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>' +
+                '<svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>' +
+                '<span class="lock__ln"></span></span>' +
+            '</button>' +
+          '</div>' +
+        '</form>' +
+        '<p class="mdl__note">A confirmation email will be sent from the <b>Finverse Payment</b> team to the address above to confirm your appointment. Sales hours are Mon&ndash;Fri, 8:00&ndash;20:00 local.</p>' +
+      '</div>' +
+      '<div class="mdl__ok" role="status">' +
+        '<div class="mdl__tick" aria-hidden="true">&#10003;</div>' +
+        '<p class="mdl__okt">Request received.</p>' +
+        '<p class="mdl__okd">A confirmation email will be sent from the Finverse Payment team to <b data-echo></b> to confirm your appointment.</p>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+  var mdl = host.firstChild;
+  document.body.appendChild(mdl);
+
+  var box   = mdl.querySelector('.mdl__box'),
+      form  = mdl.querySelector('#demoForm'),
+      echo  = mdl.querySelector('[data-echo]'),
+      dateI = mdl.querySelector('#dfDate'),
+      root  = document.documentElement,
+      opener = null;
+
+  /* no past appointments */
+  var t = new Date();
+  dateI.min = t.getFullYear() + '-' +
+              ('0' + (t.getMonth() + 1)).slice(-2) + '-' +
+              ('0' + t.getDate()).slice(-2);
+
+  function focusables(){
+    return [].slice.call(box.querySelectorAll(
+      'button:not([disabled]),input:not([disabled]),a[href]'))
+      .filter(function(el){ return el.offsetParent !== null; });
+  }
+
+  function open(trigger){
+    opener = trigger || null;
+    /* hiding the scrollbar would shift the page left — hold the width */
+    var sbw = window.innerWidth - root.clientWidth;
+    if (sbw > 0) root.style.paddingRight = sbw + 'px';
+    mdl.hidden = false;
+    mdl.classList.add('is-open');
+    root.classList.add('mdl-open');
+    if (lenis) lenis.stop();
+    /* the close button comes first in the DOM — start on the first real field */
+    (mdl.querySelector('#dfName') || focusables()[0]).focus();
+  }
+
+  function close(){
+    mdl.classList.remove('is-open');
+    mdl.hidden = true;
+    root.classList.remove('mdl-open');
+    root.style.paddingRight = '';
+    if (lenis) lenis.start();
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+    /* back to a blank form, so a second booking does not reopen on the receipt */
+    if (mdl.classList.contains('is-done')) {
+      mdl.classList.remove('is-done');
+      form.reset();
+    }
+  }
+
+  ctas.forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); open(a); });
+  });
+
+  mdl.addEventListener('click', function(e){
+    if (e.target.closest('[data-close]')) close();
+  });
+
+  addEventListener('keydown', function(e){
+    if (!mdl.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focusables();
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    /* novalidate on the form, so ask the browser for the check explicitly —
+       this keeps the native messages but lets us control when they appear */
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    echo.textContent = form.email.value;
+    mdl.classList.add('is-done');
+    box.scrollTop = 0;
+    mdl.querySelector('.mdl__x').focus();   /* keep focus inside the dialog */
+  });
+})();
 
 /* ---------- viewfinder cursor ---------- */
 if (GSAP_OK && FINE && !REDUCED) {

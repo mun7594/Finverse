@@ -639,6 +639,82 @@ html.vf-on,html.vf-on *{cursor:none}
   .mission{padding:24px 20px}
 }
 
+/* ================================================================
+   BOOK-A-DEMO MODAL
+   Markup is injected once by app.js so all four pages stay in sync.
+   ================================================================ */
+.mdl{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:24px}
+.mdl.is-open{display:flex}
+.mdl__bd{position:absolute;inset:0;background:rgba(3,5,8,.78);backdrop-filter:blur(7px)}
+.mdl__box{position:relative;width:min(100%,560px);max-height:min(92vh,780px);overflow-y:auto;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:30px 30px 26px;
+  box-shadow:0 40px 120px -30px rgba(0,0,0,.95),0 0 90px -34px rgba(25,227,177,.45)}
+.mdl__x{position:absolute;top:13px;right:13px;width:38px;height:38px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;color:var(--text-3);
+  transition:color .25s ease,background .25s ease}
+.mdl__x:hover{color:var(--text);background:var(--raised)}
+.mdl__t{margin-top:11px;font-family:var(--f-d);font-weight:700;font-size:clamp(21px,2.4vw,25px);letter-spacing:-.022em}
+.mdl__s{margin-top:11px;font-size:14.5px;line-height:1.56;color:var(--text-2);max-width:46ch}
+
+.frm{margin-top:24px;display:flex;flex-direction:column;gap:15px}
+.frm__row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fg label{font-family:var(--f-m);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-3)}
+.fg input{width:100%;height:46px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line-strong);
+  background:var(--raised);color:var(--text);font-family:var(--f-b);font-size:15px;
+  transition:border-color .25s ease,box-shadow .25s ease}
+.fg input::placeholder{color:#56657B}
+.fg input:hover{border-color:#36455A}
+.fg input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(84,184,255,.16)}
+/* Only scold a field the visitor has actually interacted with.
+   :placeholder-shown cannot do this alone — date and time inputs have no
+   placeholder, so an untouched empty one matched :not(:placeholder-shown)
+   and lit up red on open. :user-invalid waits for real interaction.
+   Kept as separate rules: one unknown selector would void the whole list. */
+.fg input:user-invalid{border-color:var(--err)}
+.fg input[type=text]:not(:placeholder-shown):invalid,
+.fg input[type=email]:not(:placeholder-shown):invalid,
+.fg input[type=tel]:not(:placeholder-shown):invalid{border-color:var(--err)}
+.fg input[type=date],.fg input[type=time]{color-scheme:dark}
+.mdl__sub{margin-top:4px}
+.mdl__sub .cta{width:100%;justify-content:center}
+.mdl__note{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);
+  font-size:13px;line-height:1.56;color:var(--text-3)}
+.mdl__note b{color:var(--text-2);font-weight:500}
+
+/* confirmation state */
+.mdl__ok{display:none;text-align:center;padding:14px 0 6px}
+.mdl.is-done .mdl__form{display:none}
+.mdl.is-done .mdl__ok{display:block}
+.mdl__tick{width:52px;height:52px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:23px;color:var(--aqua);
+  background:rgba(25,227,177,.12);border:1px solid rgba(25,227,177,.34)}
+.mdl__okt{font-family:var(--f-d);font-weight:700;font-size:21px;letter-spacing:-.02em}
+.mdl__okd{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--text-2)}
+.mdl__okd b{color:var(--text);font-weight:500;word-break:break-word}
+
+/* the viewfinder cursor hides the caret, which makes a form unusable */
+html.vf-on .mdl,html.vf-on .mdl *{cursor:auto}
+html.vf-on .mdl input{cursor:text}
+html.vf-on .mdl button,html.vf-on .mdl .mdl__x{cursor:pointer}
+html.mdl-open .vf{display:none}
+html.mdl-open{overflow:hidden}
+
+@media (max-width:860px){
+  .mdl__box{padding:26px 24px 24px}
+}
+@media (max-width:600px){
+  /* bottom sheet: the submit button lands near the thumb, not the top of the screen */
+  .mdl{padding:0;align-items:flex-end}
+  .mdl__box{width:100%;max-height:94vh;border-radius:18px 18px 0 0;padding:24px 20px 22px}
+  .frm__row{grid-template-columns:1fr}
+  .fg input{height:48px;font-size:16px}   /* 16px stops iOS zooming the page on focus */
+}
+@media (max-height:520px){
+  .mdl{align-items:flex-start;padding:10px}
+  .mdl__box{max-height:96vh;border-radius:14px}
+}
+
 /* reduced motion stays last so it overrides everything above */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
