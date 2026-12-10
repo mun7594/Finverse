@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — Finverse Payment</title>
+<meta name="description" content="One integration for pay-in, pay-out and cross-border: acceptance on every rail, instant payouts, multi-currency settlement, fraud controls and developer tooling.">
+<link rel="icon" href="Logo.png" type="image/png">
+<meta property="og:title" content="Features — Finverse Payment">
+<meta property="og:description" content="One integration for pay-in, pay-out and cross-border: acceptance on every rail, instant payouts, multi-currency settlement, fraud controls and developer tooling.">
+<meta property="og:image" content="Logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="vf" id="vf" aria-hidden="true">
+  <span class="vf__c vf__c--tl"></span><span class="vf__c vf__c--tr"></span>
+  <span class="vf__c vf__c--bl"></span><span class="vf__c vf__c--br"></span>
+  <span class="vf__l" id="vfl"></span>
+</div>
+
+<div id="top-sentinel" style="position:absolute;top:0;height:1px;width:1px"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" data-vf="HOME" aria-label="Finverse Payment, home">
+      <img class="brand__mark" src="Logo.png" alt="">
+      <span class="brand__n">Finverse</span><span class="brand__s">Payment</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="features.html" aria-current="page" data-vf="OPEN">Features</a>
+      <a href="pricing.html" data-vf="OPEN">Pricing</a>
+      <a href="about.html" data-vf="OPEN">About</a>
+    </nav>
+    <a class="cta cta--sm" href="#demo" data-vf="BOOK" data-magnet="0.22">
+      <span>Book a demo</span>
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <span class="lock__ln"></span>
+      </span>
+    </a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu" data-vf="MENU"><span></span></button>
+  </div>
+  <div class="nav__menu" id="navMenu">
+    <a href="features.html" aria-current="page">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a class="cta" href="#demo">
+      <span>Book a demo</span>
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <span class="lock__ln"></span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <p class="eyebrow">How Finverse works</p>
+    <h1 class="phead__h">One integration, three operations.</h1>
+    <p class="phead__s">Finverse is a payment service provider: one API replaces the banking, card-network and local-method relationships a business would otherwise negotiate separately.</p>
+
+    <div class="how">
+      <div class="how__txt">
+        <p>Finverse sits between the business and the world's money rails. Three operations run on that one surface: pay-in (cards, bank transfers, UPI and wallets), pay-out (programmatic disbursement) and cross-border (135+ currencies, 40+ local methods).</p>
+        <p>Acceptance, processing and risk controls are layers through all three, not a fourth operation. A single integration carries the webhooks, the settlement schedules and the compliance posture.</p>
+      </div>
+      <div class="how__imgs">
+        <img class="how__big" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&h=620&q=70" alt="A monitoring dashboard showing transaction volume and revenue charts" loading="lazy" onerror="this.remove()">
+        <img class="how__sm" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&h=420&q=70" alt="A person completing a payment on a phone beside an open laptop" loading="lazy" onerror="this.remove()">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--lift">
+  <div class="wrap">
+    <p class="eyebrow">Capabilities</p>
+    <h2 class="h2">Six surfaces, one integration.</h2>
+    <p class="sec__lead">Each capability below is a face of pay-in, pay-out or cross-border &mdash; behind the same API, the same keys and the same webhooks.</p>
+
+    <div class="fgrid">
+      <article class="fcard">
+        <span class="fc__k">Acceptance</span>
+        <h3 class="fc__t">Online payment processing</h3>
+        <p class="fc__p">Cards, bank transfers, UPI and wallets &mdash; domestic and international &mdash; through one tokenized integration.</p>
+      </article>
+      <article class="fcard">
+        <span class="fc__k">Recurring</span>
+        <h3 class="fc__t">Recurring billing &amp; subscriptions</h3>
+        <p class="fc__p">Subscriptions, plans and metered billing ride the same rails as one-off payments, with retries on failed renewals.</p>
+      </article>
+      <article class="fcard">
+        <span class="fc__k">Cross-border</span>
+        <h3 class="fc__t">Global payments &amp; multi-currency</h3>
+        <p class="fc__p">135+ settlement currencies and FX conversion without registering a local entity in every market.</p>
+      </article>
+      <article class="fcard">
+        <span class="fc__k">Disbursement</span>
+        <h3 class="fc__t">Instant payouts &amp; transfers</h3>
+        <p class="fc__p">Programmatic disbursement to vendors, sellers and bank accounts &mdash; settled in under ten seconds, 24/7.</p>
+      </article>
+      <article class="fcard">
+        <span class="fc__k">Risk</span>
+        <h3 class="fc__t">Fraud detection &amp; risk management</h3>
+        <p class="fc__p">Real-time AI risk scoring, 3DS2 authentication and KYC/AML screening applied before the charge lands.</p>
+      </article>
+      <article class="fcard">
+        <span class="fc__k">Tools</span>
+        <h3 class="fc__t">Developer tools &amp; integrations</h3>
+        <p class="fc__p">REST API, webhooks, SDKs and a sandbox that exposes the same objects as production &mdash; only the keys change.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--demo" id="demo">
+  <div class="wrap">
+    <div class="demo">
+      <p class="eyebrow">Book a demo</p>
+      <h2 class="h2">A working integration, on your data.</h2>
+      <p class="demo__s">The demo runs in the sandbox with your own payment rails connected. No card required, and nothing to uninstall afterwards.</p>
+      <div class="demo__cta">
+        <a class="cta" href="#demo" data-vf="BOOK" data-magnet="0.25">
+      <span>Book a demo</span>
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <span class="lock__ln"></span>
+      </span>
+    </a>
+        <a class="tlink" href="pricing.html" data-vf="OPEN">See live pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="globe">
+    <img class="globe__img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&h=1000&q=72" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+    <div class="globe__in wrap">
+      <h2 class="globe__h">Five markets. One settlement network.</h2>
+      <p class="globe__s">135+ currencies &middot; 40+ local methods &middot; 24/7/365 NOC</p>
+      <div class="offices">
+        <div class="off"><p class="off__c">United States</p><p class="off__a">548 Market Street, Suite 41200, San Francisco, CA 94104</p></div>
+        <div class="off"><p class="off__c">India</p><p class="off__a">Level 14, FinTech Innovation Tower, Bellandur, Bengaluru 560103</p></div>
+        <div class="off" data-placeholder><p class="off__c">United Kingdom</p><p class="off__a">6th Floor, 120 Moorgate, London EC2M 6UR</p></div>
+        <div class="off" data-placeholder><p class="off__c">Singapore</p><p class="off__a">9 Battery Road, #15-01, Singapore 049910</p></div>
+        <div class="off" data-placeholder><p class="off__c">Brazil</p><p class="off__a">Av. Brigadeiro Faria Lima 3477, Itaim Bibi, S&atilde;o Paulo 04538-133</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ft__cols">
+      <div><p class="ft__ct">Company</p><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="about.html#compliance">Banking partners</a></li>
+      </ul></div>
+      <div><p class="ft__ct">Resources</p><ul>
+        <li><a href="#docs" data-todo="docs.finversepay.com">Documentation</a></li>
+        <li><a href="#api" data-todo="docs.finversepay.com/api">API reference</a></li>
+        <li><a href="#status" data-todo="status.finversepay.com">System status</a></li>
+        <li><a href="#changelog" data-todo="changelog">Changelog</a></li>
+      </ul></div>
+      <div><p class="ft__ct">Support</p><ul>
+        <li><a href="#dev" data-todo="developers@finversepay.com">Developer support</a></li>
+        <li><a href="#sales" data-todo="sales@finversepay.com">Enterprise sales</a></li>
+        <li><a href="#sec" data-todo="security@finversepay.com">Security disclosure</a></li>
+        <li><a href="#noc" data-todo="noc@finversepay.com">24/7 NOC</a></li>
+      </ul></div>
+      <div><p class="ft__ct">Legal</p><ul>
+        <li><a href="#privacy" data-todo="privacy policy page">Privacy Policy</a></li>
+        <li><a href="#terms" data-todo="terms of service page">Terms of Service</a></li>
+        <li><a href="#aup" data-todo="acceptable use policy page">Acceptable Use Policy</a></li>
+        <li><a href="#cookies" data-todo="cookie preferences dialog">Cookie Preferences</a></li>
+      </ul></div>
+    </div>
+
+    <div class="ft__chan">
+      <div class="ft__ch"><span class="ft__cl">Enterprise sales</span><span class="ft__cv">sales@finversepay.com</span><span class="ft__cs">replies within 2 business hours</span></div>
+      <div class="ft__ch"><span class="ft__cl">Developer support</span><span class="ft__cv">developers@finversepay.com</span><span class="ft__cs">docs &amp; status portals</span></div>
+      <div class="ft__ch"><span class="ft__cl">Partnerships</span><span class="ft__cv">partners@finversepay.com</span><span class="ft__cs">banking &amp; strategic</span></div>
+      <div class="ft__ch"><span class="ft__cl">Security</span><span class="ft__cv">security@finversepay.com</span><span class="ft__cs">responsible disclosure</span></div>
+    </div>
+
+    <div class="ft__legal">
+      <span><a href="https://linkedin.com/company/finversepay">LinkedIn</a> &middot; <a href="https://github.com/finverse-payments">GitHub</a> &middot; <a href="https://x.com/finversepay">X</a></span>
+      <span>&copy; 2026 Finverse Payments Inc. All rights reserved.</span>
+      <span><a href="#terms" data-todo="terms page">Terms &amp; Conditions</a> &middot; <a href="#privacy" data-todo="privacy page">Privacy Policy</a></span>
+    </div>
+  </div>
+
+  <div class="ft__mark" aria-hidden="true"><span>finverse</span><i class="ft__glow"></i></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

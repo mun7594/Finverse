@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Finverse Payment</title>
+<meta name="description" content="Published per-transaction rates with no gateway, setup or annual fees. Starter, Growth and Enterprise plans, with the full fee matrix in the open.">
+<link rel="icon" href="Logo.png" type="image/png">
+<meta property="og:title" content="Pricing — Finverse Payment">
+<meta property="og:description" content="Published per-transaction rates with no gateway, setup or annual fees. Starter, Growth and Enterprise plans, with the full fee matrix in the open.">
+<meta property="og:image" content="Logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="vf" id="vf" aria-hidden="true">
+  <span class="vf__c vf__c--tl"></span><span class="vf__c vf__c--tr"></span>
+  <span class="vf__c vf__c--bl"></span><span class="vf__c vf__c--br"></span>
+  <span class="vf__l" id="vfl"></span>
+</div>
+
+<div id="top-sentinel" style="position:absolute;top:0;height:1px;width:1px"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" data-vf="HOME" aria-label="Finverse Payment, home">
+      <img class="brand__mark" src="Logo.png" alt="">
+      <span class="brand__n">Finverse</span><span class="brand__s">Payment</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="features.html" data-vf="OPEN">Features</a>
+      <a href="pricing.html" aria-current="page" data-vf="OPEN">Pricing</a>
+      <a href="about.html" data-vf="OPEN">About</a>
+    </nav>
+    <a class="cta cta--sm" href="#demo" data-vf="BOOK" data-magnet="0.22">
+      <span>Book a demo</span>
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <span class="lock__ln"></span>
+      </span>
+    </a>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu" data-vf="MENU"><span></span></button>
+  </div>
+  <div class="nav__menu" id="navMenu">
+    <a href="features.html">Features</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+    <a href="about.html">About</a>
+    <a class="cta" href="#demo">
+      <span>Book a demo</span>
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <span class="lock__ln"></span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1 class="phead__h">Published rates. No gateway fee.</h1>
+    <p class="phead__s">You pay per transaction and nothing else &mdash; no setup charge, no annual contract, no gateway line item. The whole fee matrix is below rather than behind a sales call.</p>
+
+    <div class="ptrip">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=700&h=470&q=70" alt="A candlestick price chart on a dark trading screen" loading="lazy" onerror="this.closest('figure').remove()">
+        <figcaption>Rates in the open</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&h=470&q=70" alt="Tax forms, a calculator and a pen laid out on a desk" loading="lazy" onerror="this.closest('figure').remove()">
+        <figcaption>No hidden line items</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=700&h=470&q=70" alt="A spread of overlapping US dollar banknotes" loading="lazy" onerror="this.closest('figure').remove()">
+        <figcaption>Pay per transaction</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Plans</p>
+    <h2 class="h2">Three plans, one rate card.</h2>
+    <p class="sec__lead">Every plan carries the same API, the same compliance posture and the same 24/7 NOC. What changes is the per-transaction rate and how much of the platform is negotiable.</p>
+
+    <div class="plans">
+      <article class="plan">
+        <div class="plan__top">
+          <h3 class="plan__n">Starter</h3>
+          <span class="plan__tag">Free</span>
+        </div>
+        <p class="plan__for">Startups, freelancers and early SaaS taking their first payments.</p>
+        <div class="plan__price"><span class="plan__amt">$0</span><span class="plan__per">/ month</span></div>
+        <p class="plan__note">No setup fee, no annual fee, no minimum volume.</p>
+        <div class="plan__rate">
+          <span class="plan__rk">Domestic cards</span>
+          <span class="plan__rv">2.4% + $0.25</span>
+        </div>
+        <ul class="plan__list">
+          <li><i aria-hidden="true">&#10003;</i><span>Every payment method on day one</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Hosted checkout and tokenized fields</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Standard payouts (T+1), free</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Sandbox, REST API and webhooks</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Email support</span></li>
+        </ul>
+        <div class="plan__cta"><a class="btn-o btn-o--full" href="#demo" data-vf="OPEN">Start building</a></div>
+      </article>
+      <article class="plan plan--growth">
+        <div class="plan__top">
+          <h3 class="plan__n">Growth</h3>
+          <span class="plan__tag">Most popular</span>
+        </div>
+        <p class="plan__for">Scaling e-commerce, marketplaces and mid-market platforms.</p>
+        <div class="plan__price"><span class="plan__amt">$99</span><span class="plan__per">/ month</span></div>
+        <p class="plan__note">Waived above $50,000 monthly volume.</p>
+        <div class="plan__rate">
+          <span class="plan__rk">Domestic cards</span>
+          <span class="plan__rv">1.9% + $0.20</span>
+        </div>
+        <ul class="plan__list">
+          <li><i aria-hidden="true">&#10003;</i><span>Lower rates on every rail</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Instant payouts at 0.25%</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Recurring billing included</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Split payments across recipients</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Priority support</span></li>
+        </ul>
+        <div class="plan__cta"><a class="btn-o btn-o--full" href="#demo" data-vf="OPEN">Compare the rates</a></div>
+      </article>
+      <article class="plan plan--ent">
+        <div class="plan__top">
+          <h3 class="plan__n">Enterprise</h3>
+          <span class="plan__tag">$250k+/mo</span>
+        </div>
+        <p class="plan__for">High-volume platforms that need their own commercial terms.</p>
+        <div class="plan__price"><span class="plan__amt">Custom</span><span class="plan__per">interchange-plus</span></div>
+        <p class="plan__note">Volume-tiered MDR quoted against your mix.</p>
+        <div class="plan__rate">
+          <span class="plan__rk">Domestic cards</span>
+          <span class="plan__rv">Custom IC++</span>
+        </div>
+        <ul class="plan__list">
+          <li><i aria-hidden="true">&#10003;</i><span>Interchange-Plus (IC++) pricing</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Dedicated Technical Account Manager</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>99.995% uptime SLA</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Custom risk-rules engine</span></li>
+          <li><i aria-hidden="true">&#10003;</i><span>Multi-entity routing</span></li>
+        </ul>
+        <div class="plan__cta"><a class="btn-o btn-o--full" href="#demo" data-vf="OPEN">Talk to sales</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--lift">
+  <div class="wrap">
+    <p class="eyebrow">Transaction fees</p>
+    <h2 class="h2">Every rail, side by side.</h2>
+    <p class="sec__lead">The same table our sales team works from. Rates are per successful transaction; failed and refunded payments are not charged.</p>
+
+    <div class="feewrap">
+      <div class="feescroll">
+        <table class="fee">
+          <thead>
+            <tr><th scope="col">Rail / service</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Enterprise</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row">Domestic credit &amp; debit cards</th><td>2.4% + $0.25</td><td>1.9% + $0.20</td><td>Custom IC++</td></tr>
+          <tr><th scope="row">UPI / instant bank transfers</th><td>0.50% (cap $2)</td><td>0.35% (cap $1.50)</td><td>Custom flat rate</td></tr>
+          <tr><th scope="row">Digital wallets (Apple Pay, Google Pay)</th><td>2.4% + $0.25</td><td>1.9% + $0.20</td><td>Custom</td></tr>
+          <tr><th scope="row">International cards</th><td>3.4% + $0.25</td><td>2.9% + $0.20</td><td>Custom</td></tr>
+          <tr><th scope="row">Multi-currency FX conversion</th><td>+1.2% mid-market</td><td>+0.8% mid-market</td><td>+0.4% mid-market</td></tr>
+          <tr><th scope="row">Recurring billing / subscriptions</th><td>+0.4% per charge</td><td>Included</td><td>Included</td></tr>
+          <tr><th scope="row">Standard payouts (T+1)</th><td>Free</td><td>Free</td><td>Free</td></tr>
+          <tr><th scope="row">Instant payouts (&lt;10s, 24/7)</th><td>1.0% ($0.50 min)</td><td>0.25% ($0.25 min)</td><td>Negotiated</td></tr>
+          <tr><th scope="row">Chargeback / dispute fee</th><td>$15.00 (won: $0)</td><td>$10.00 (won: $0)</td><td>Custom</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="fee__hint">&#8594; scroll the table sideways to compare plans</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Custom enterprise pricing</p>
+    <h2 class="h2">Past $250k a month, blended stops making sense.</h2>
+    <p class="sec__lead">At that volume a blended rate quietly overcharges you on debit and undercharges the processor on premium credit. Interchange-Plus unbundles the three components so you can see which one actually moved.</p>
+
+    <div class="ent">
+      <div>
+        <div class="ent__list">
+          <div class="ent__i">
+            <p class="ent__t">Interchange-Plus (IC++)</p>
+            <p class="ent__d">Interchange, scheme fees and the Finverse margin quoted as three separate numbers instead of one average.</p>
+          </div>
+          <div class="ent__i">
+            <p class="ent__t">Volume-tiered MDR</p>
+            <p class="ent__d">The margin steps down as monthly volume crosses agreed tiers, reviewed quarterly against your real mix.</p>
+          </div>
+          <div class="ent__i">
+            <p class="ent__t">Dedicated Technical Account Manager</p>
+            <p class="ent__d">A named engineer who knows your integration, in your incident channel.</p>
+          </div>
+          <div class="ent__i">
+            <p class="ent__t">99.995% uptime SLA</p>
+            <p class="ent__d">Contractual, with service credits &mdash; a step above the 99.99% published for all plans.</p>
+          </div>
+          <div class="ent__i">
+            <p class="ent__t">Custom risk-rules engine</p>
+            <p class="ent__d">Write your own accept, review and decline rules on top of the default AI scoring.</p>
+          </div>
+          <div class="ent__i">
+            <p class="ent__t">Multi-entity routing</p>
+            <p class="ent__d">Route settlement to different legal entities per market from a single integration.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ent__panel">
+        <p class="ent__pt">What a quote needs</p>
+        <p class="ent__pd">Send these four numbers and sales returns an indicative IC++ sheet, usually within two business days.</p>
+        <div class="ent__row"><span class="ent__rk">Monthly volume</span><span class="ent__rv">USD, last 3 months</span></div>
+        <div class="ent__row"><span class="ent__rk">Card mix</span><span class="ent__rv">debit / credit / premium</span></div>
+        <div class="ent__row"><span class="ent__rk">Markets</span><span class="ent__rv">settlement currencies</span></div>
+        <div class="ent__row"><span class="ent__rk">Payout pattern</span><span class="ent__rv">standard or instant</span></div>
+        <p class="ent__pd" style="margin-top:20px">Enterprise sales &middot; <b>sales@finversepay.com</b> &middot; replies within 2 business hours, Mon&ndash;Fri 8:00&ndash;20:00 local.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--demo" id="demo">
+  <div class="wrap">
+    <div class="demo">
+      <p class="eyebrow">Book a demo</p>
+      <h2 class="h2">See your own rates before you commit.</h2>
+      <p class="demo__s">Bring last month’s volume and card mix. We will model it against all three plans on the call and show you which one wins.</p>
+      <div class="demo__cta">
+        <a class="cta" href="#demo" data-vf="BOOK" data-magnet="0.25">
+      <span>Book a demo</span>
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <svg viewBox="0 0 9 15"><path d="M1.5 2 L7 7.5 L1.5 13"/></svg>
+        <span class="lock__ln"></span>
+      </span>
+    </a>
+        <a class="tlink" href="features.html" data-vf="OPEN">Explore the platform</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="globe">
+    <img class="globe__img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&h=1000&q=72" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+    <div class="globe__in wrap">
+      <h2 class="globe__h">Five markets. One settlement network.</h2>
+      <p class="globe__s">135+ currencies &middot; 40+ local methods &middot; 24/7/365 NOC</p>
+      <div class="offices">
+        <div class="off"><p class="off__c">United States</p><p class="off__a">548 Market Street, Suite 41200, San Francisco, CA 94104</p></div>
+        <div class="off"><p class="off__c">India</p><p class="off__a">Level 14, FinTech Innovation Tower, Bellandur, Bengaluru 560103</p></div>
+        <div class="off" data-placeholder><p class="off__c">United Kingdom</p><p class="off__a">6th Floor, 120 Moorgate, London EC2M 6UR</p></div>
+        <div class="off" data-placeholder><p class="off__c">Singapore</p><p class="off__a">9 Battery Road, #15-01, Singapore 049910</p></div>
+        <div class="off" data-placeholder><p class="off__c">Brazil</p><p class="off__a">Av. Brigadeiro Faria Lima 3477, Itaim Bibi, S&atilde;o Paulo 04538-133</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ft__cols">
+      <div><p class="ft__ct">Company</p><ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="about.html#compliance">Banking partners</a></li>
+      </ul></div>
+      <div><p class="ft__ct">Resources</p><ul>
+        <li><a href="#docs" data-todo="docs.finversepay.com">Documentation</a></li>
+        <li><a href="#api" data-todo="docs.finversepay.com/api">API reference</a></li>
+        <li><a href="#status" data-todo="status.finversepay.com">System status</a></li>
+        <li><a href="#changelog" data-todo="changelog">Changelog</a></li>
+      </ul></div>
+      <div><p class="ft__ct">Support</p><ul>
+        <li><a href="#dev" data-todo="developers@finversepay.com">Developer support</a></li>
+        <li><a href="#sales" data-todo="sales@finversepay.com">Enterprise sales</a></li>
+        <li><a href="#sec" data-todo="security@finversepay.com">Security disclosure</a></li>
+        <li><a href="#noc" data-todo="noc@finversepay.com">24/7 NOC</a></li>
+      </ul></div>
+      <div><p class="ft__ct">Legal</p><ul>
+        <li><a href="#privacy" data-todo="privacy policy page">Privacy Policy</a></li>
+        <li><a href="#terms" data-todo="terms of service page">Terms of Service</a></li>
+        <li><a href="#aup" data-todo="acceptable use policy page">Acceptable Use Policy</a></li>
+        <li><a href="#cookies" data-todo="cookie preferences dialog">Cookie Preferences</a></li>
+      </ul></div>
+    </div>
+
+    <div class="ft__chan">
+      <div class="ft__ch"><span class="ft__cl">Enterprise sales</span><span class="ft__cv">sales@finversepay.com</span><span class="ft__cs">replies within 2 business hours</span></div>
+      <div class="ft__ch"><span class="ft__cl">Developer support</span><span class="ft__cv">developers@finversepay.com</span><span class="ft__cs">docs &amp; status portals</span></div>
+      <div class="ft__ch"><span class="ft__cl">Partnerships</span><span class="ft__cv">partners@finversepay.com</span><span class="ft__cs">banking &amp; strategic</span></div>
+      <div class="ft__ch"><span class="ft__cl">Security</span><span class="ft__cv">security@finversepay.com</span><span class="ft__cs">responsible disclosure</span></div>
+    </div>
+
+    <div class="ft__legal">
+      <span><a href="https://linkedin.com/company/finversepay">LinkedIn</a> &middot; <a href="https://github.com/finverse-payments">GitHub</a> &middot; <a href="https://x.com/finversepay">X</a></span>
+      <span>&copy; 2026 Finverse Payments Inc. All rights reserved.</span>
+      <span><a href="#terms" data-todo="terms page">Terms &amp; Conditions</a> &middot; <a href="#privacy" data-todo="privacy page">Privacy Policy</a></span>
+    </div>
+  </div>
+
+  <div class="ft__mark" aria-hidden="true"><span>finverse</span><i class="ft__glow"></i></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
